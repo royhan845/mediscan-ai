@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data | CardioGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style> 
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background-color: #F4F0EC; 
+        } 
+        /* Pola Titik Neo-Brutalist */
+        .bg-dots {
+            background-image: radial-gradient(#000 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        /* Gaya input khusus Brutalist */
+        input, select {
+            border: 3px solid black;
+            box-shadow: 4px 4px 0px 0px black;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        input:focus, select:focus {
+            box-shadow: 0px 0px 0px 0px black;
+            transform: translate(4px, 4px);
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="pb-20 pt-10 px-4 md:px-0 text-black relative">
+
+    <div class="fixed inset-0 bg-dots opacity-10 pointer-events-none -z-20"></div>
+    
+    <div class="fixed top-10 left-10 w-24 h-24 bg-[#FF6B6B] border-4 border-black rounded-full shadow-[8px_8px_0_0_#000] pointer-events-none -z-10 opacity-70"></div>
+    <div class="fixed bottom-20 right-10 w-24 h-24 bg-[#4ECDC4] border-4 border-black shadow-[8px_8px_0_0_#000] pointer-events-none -z-10 opacity-70"></div>
+    <div class="fixed top-40 right-16 w-32 h-12 bg-[#9B51E0] border-4 border-black rounded-full shadow-[8px_8px_0_0_#000] rotate-[15deg] pointer-events-none -z-10 hidden md:block opacity-70"></div>
+    <div class="fixed bottom-40 left-16 w-16 h-16 bg-[#3B82F6] border-4 border-black shadow-[8px_8px_0_0_#000] rotate-45 pointer-events-none -z-10 hidden md:block opacity-70"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+        <div class="mb-10 inline-block bg-white border-4 border-black p-6 shadow-[8px_8px_0_0_#000]">
+            <h2 class="text-4xl font-extrabold uppercase">Data Klinis</h2>
+            <p class="text-lg font-medium">Isi parameter dengan benar untuk menghindari hasil bias.</p>
+        </div>
+
+        <form action="/result" method="POST" class="space-y-10">
+            
+            <div class="bg-[#E9F1FA] p-8 border-4 border-black shadow-[12px_12px_0_0_#000] animate-fade-up">
+                <div class="inline-block bg-white border-4 border-black px-4 py-1 mb-6 shadow-[4px_4px_0_0_#000]">
+                    <h3 class="text-xl font-bold uppercase">1. Mesin Prediksi AI</h3>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <label class="block font-bold mb-2">PILIH ALGORITMA</label>
+                    <select name="model_choice" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer" required>
+                        <option value="svm">Support Vector Machine (93.6%)</option>
+                        <option value="rf">Random Forest</option>
+                        <option value="lr">Regresi Logistik</option>
+                        <option value="knn">K-Nearest Neighbors</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-[#FFF4E0] p-8 border-4 border-black shadow-[12px_12px_0_0_#000]">
+                <div class="inline-block bg-white border-4 border-black px-4 py-1 mb-6 shadow-[4px_4px_0_0_#000]">
+                    <h3 class="text-xl font-bold uppercase">2. Profil Pasien</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block font-bold mb-2">UMUR (TAHUN)</label>
+                        <input type="number" name="age" min="1" max="120" value="45" class="w-full p-4 bg-white rounded-none outline-none cursor-text" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">JENIS KELAMIN</label>
+                        <select name="sex" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="1">Laki-laki</option>
+                            <option value="0">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">TIPE NYERI DADA (CP)</label>
+                        <select name="cp" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">0 - Tipikal Angina</option>
+                            <option value="1">1 - Atipikal Angina</option>
+                            <option value="2">2 - Nyeri Non-anginal</option>
+                            <option value="3">3 - Asimtomatik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2">ANGINA OLAHRAGA (EXANG)</label>
+                        <select name="exang" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">Tidak</option>
+                            <option value="1">Ya</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#FFEFEF] p-8 border-4 border-black shadow-[12px_12px_0_0_#000]">
+                <div class="inline-block bg-white border-4 border-black px-4 py-1 mb-6 shadow-[4px_4px_0_0_#000]">
+                    <h3 class="text-xl font-bold uppercase">3. Data Lab & EKG</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">TEKANAN DARAH</label>
+                        <input type="number" name="trestbps" min="50" max="250" value="120" class="w-full p-4 bg-white rounded-none outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">KOLESTEROL</label>
+                        <input type="number" name="chol" min="100" max="600" value="200" class="w-full p-4 bg-white rounded-none outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">GULA DARAH > 120</label>
+                        <select name="fbs" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">Tidak</option>
+                            <option value="1">Ya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">DETAK MAKS. (THALACH)</label>
+                        <input type="number" name="thalach" min="60" max="220" value="150" class="w-full p-4 bg-white rounded-none outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">EKG (RESTECG)</label>
+                        <select name="restecg" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">0 - Normal</option>
+                            <option value="1">1 - ST-T Abnormality</option>
+                            <option value="2">2 - Hipertrofi LV</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">DEPRESI ST (OLDPEAK)</label>
+                        <input type="number" name="oldpeak" step="0.1" min="0" max="10" value="1.0" class="w-full p-4 bg-white rounded-none outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">SLOPE ST</label>
+                        <select name="slope" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">0 - Upsloping</option>
+                            <option value="1">1 - Flat</option>
+                            <option value="2">2 - Downsloping</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">PEMBULUH DARAH (CA)</label>
+                        <input type="number" name="ca" min="0" max="4" value="0" class="w-full p-4 bg-white rounded-none outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-2 text-sm">THALASSEMIA</label>
+                        <select name="thal" class="w-full p-4 bg-white rounded-none outline-none cursor-pointer">
+                            <option value="0">0 - Null</option>
+                            <option value="1">1 - Normal</option>
+                            <option value="2">2 - Fixed</option>
+                            <option value="3">3 - Reversable</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <button type="submit" class="w-full bg-[#9B51E0] text-white uppercase text-2xl font-black py-6 border-4 border-black shadow-[12px_12px_0_0_#000] hover:shadow-[4px_4px_0_0_#000] hover:translate-x-[8px] hover:translate-y-[8px] transition-all cursor-pointer">
+                    EKSEKUSI DATA SEKARANG
+                </button>
+            </div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
